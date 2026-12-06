@@ -346,6 +346,14 @@ void SequencerModule::process(const ProcessArgs &args) {
   clock->update(inputs[CLOCK].isConnected() ? inputs[CLOCK].getVoltage() : 0.0f);
 
   if (clock->newTrigger()) {
+    // wait for the next clock to wrap around, so that the last beat gets a full
+    // length gate
+    if (currentCount == SEQ_BEATS - 1) {
+      currentCount = -1;
+
+      updateCurrentPosition();
+    }
+
     currentCount++;
     currentPulse = 0;
 
@@ -393,13 +401,6 @@ void SequencerModule::process(const ProcessArgs &args) {
       outputs[GATE_OUT + i].setVoltage(0);
     }
   }
-
-  if (currentCount == SEQ_BEATS - 1) {
-    currentCount = -1;
-
-    updateCurrentPosition();
-  }
-
 
   currentPulse++;
 }

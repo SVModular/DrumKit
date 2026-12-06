@@ -20,11 +20,12 @@ float SampleController::paramValue (uint16_t param, uint16_t input, float low, f
   return clamp(current, low, high);
 }
 
+// samples are numbered from 1 to numSamples
 DrumKit::Sample *SampleController::getSample(uint8_t current) {
   if (numSamples == 0) {
     return nullptr;
   }
-  if (current < 1 || current >= numSamples) {
+  if (current < 1 || current > numSamples) {
     return samples[ 0 ];
   }
   return samples[ current - 1 ];

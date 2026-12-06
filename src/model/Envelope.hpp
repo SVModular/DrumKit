@@ -81,6 +81,8 @@ public:
   }
 
   float step ( ) {
+    skipFinished();
+
     switch (current) {
     case ATTACK:
       lastValue = attackValue();
@@ -128,13 +130,28 @@ private:
   CurveType releaseCurve;
 
 
-  float attackValue ( ) {
-    // if we are in some unknown state, just return the last value
-    // this can happen if values change between steps
-    if (currentAttackPosition >= attackTime) {
-      return lastValue;
+  // move past any stage that is already over, this happens when its time is 0,
+  // or is changed to be shorter than the current position
+  void skipFinished ( ) {
+    if (current == ATTACK && currentAttackPosition >= attackTime) {
+      finalAttack = 1;
+      current = DECAY;
     }
 
+    if (current == DECAY && currentDecayPosition >= decayTime) {
+      current = SUSTAIN;
+    }
+
+    if (current == SUSTAIN && currentSustainPosition >= sustainTime) {
+      current = RELEASE;
+    }
+
+    if (current == RELEASE && currentReleasePosition >= releaseTime) {
+      current = OFF;
+    }
+  }
+
+  float attackValue ( ) {
     float returnValue;
 
     if (attackCurve == CURVED) {
@@ -158,11 +175,6 @@ private:
   }
 
   float decayValue ( ) {
-    // if we are in some unknown state, just return last value
-    if (currentDecayPosition >= decayTime) {
-      return lastValue;
-    }
-
     float returnValue;
 
     if (finalAttack < sustainLevel) {
@@ -191,11 +203,6 @@ private:
   }
 
   float sustainValue ( ) {
-    // if we are in some unknown state, just return last value
-    if (currentSustainPosition >= sustainTime) {
-      return lastValue;
-    }
-
     currentSustainPosition++;
     if (currentSustainPosition >= sustainTime) {
       current = RELEASE;
@@ -205,11 +212,6 @@ private:
   }
 
   float releaseValue ( ) {
-    // if we are in some unknown state, just return 0, we're at the end
-    if (currentReleasePosition >= releaseTime) {
-      return 0;
-    }
-
     float returnValue;
 
     if (releaseCurve == CURVED) {

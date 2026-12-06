@@ -60,7 +60,7 @@ float MarionetteModule::pitchEnvelope ( ) {
   // retrieve the ADSR output just in case there's the envelope cable becomes unplugged
   float pe = freqAdsr.step();
 
-  if (params[PITCH_DECAY_PARAM].getValue() == 1) {
+  if (params[PITCH_DECAY_DIR_PARAM].getValue() == 1) {
     return 1 - pe;
   }
 
@@ -88,7 +88,9 @@ float MarionetteModule::ampEnvelope ( ) {
   // retrieve the ADSR output just in case there's the envelope cable becomes unplugged
   float ae = ampAdsr.step();
 
-  if (params[AMP_DECAY_PARAM].getValue() == 1) {
+  // only flip while the envelope is running, otherwise it would sit at full
+  // volume when idle
+  if (params[AMP_DECAY_DIR_PARAM].getValue() == 1 && ampAdsr.getCurrentEnvelopeType() != OFF) {
     return 1 - ae;
   }
 
