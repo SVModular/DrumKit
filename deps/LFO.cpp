@@ -15,7 +15,7 @@ LowFrequencyOscillator::LowFrequencyOscillator() {
   shiftVal = 0.0;
   random = 0.0f;
   skip = false;
-  cv = new SynthDevKit::CV(1.7f);
+  cv.reset(new SynthDevKit::CV(1.7f));
   srand(time(NULL));
 }
 

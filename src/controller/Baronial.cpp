@@ -14,7 +14,7 @@ float BaronialModule::paramValue (uint16_t param, uint16_t input, float low, flo
 
 BaronialModule::BaronialModule() {
   config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
-  gate = new SynthDevKit::CV(0.5);
+  gate.reset(new SynthDevKit::CV(0.5));
 
   configParam(ATTACK_TIME_PARAM, 0.001, 4.999, 1.0, "Time", " Seconds");
   configParam<Slope>(ATTACK_CURVE_PARAM, 0.0, 1.0, 1.0);

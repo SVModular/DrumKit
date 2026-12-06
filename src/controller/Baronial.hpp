@@ -1,4 +1,5 @@
 #include <cstdint>
+#include <memory>
 
 #include "../DrumKit.hpp"
 
@@ -17,6 +18,6 @@ struct BaronialModule : Module {
 
   void process(const ProcessArgs &args) override;
 
-  SynthDevKit::CV *gate;
+  std::unique_ptr<SynthDevKit::CV> gate;
   Envelope envelope;
 };

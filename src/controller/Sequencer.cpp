@@ -17,20 +17,20 @@ static uint8_t patternForVoltage(float voltage) {
 SequencerModule::SequencerModule() {
   config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
 
-  clock = new SynthDevKit::CV(0.5);
-  resetCV = new SynthDevKit::CV(0.5);
-  runParam = new SynthDevKit::CV(0.5);
-  runCV = new SynthDevKit::CV(0.5);
-  cycleParam = new SynthDevKit::CV(0.5);
-  cycleCV = new SynthDevKit::CV(0.5);
-  mainUp = new SynthDevKit::CV(0.5);
-  mainDown = new SynthDevKit::CV(0.5);
-  copy = new SynthDevKit::CV(0.5);
-  paste = new SynthDevKit::CV(0.5);
+  clock.reset(new SynthDevKit::CV(0.5));
+  resetCV.reset(new SynthDevKit::CV(0.5));
+  runParam.reset(new SynthDevKit::CV(0.5));
+  runCV.reset(new SynthDevKit::CV(0.5));
+  cycleParam.reset(new SynthDevKit::CV(0.5));
+  cycleCV.reset(new SynthDevKit::CV(0.5));
+  mainUp.reset(new SynthDevKit::CV(0.5));
+  mainDown.reset(new SynthDevKit::CV(0.5));
+  copy.reset(new SynthDevKit::CV(0.5));
+  paste.reset(new SynthDevKit::CV(0.5));
 
   for (int i = 0; i < SEQ_PLAY; i++) {
-    patternUp[i] = new SynthDevKit::CV(0.5);
-    patternDown[i] = new SynthDevKit::CV(0.5);
+    patternUp[i].reset(new SynthDevKit::CV(0.5));
+    patternDown[i].reset(new SynthDevKit::CV(0.5));
 
     // set up the programs for default, first is "1", the rest are 0
     programs[i] = 0;
@@ -91,13 +91,13 @@ json_t *SequencerModule::dataToJson() {
       json_t *j_tracks = json_array();
 
       for (uint8_t k = 0; k < SEQ_TRACKS; k++) {
-        json_array_append(j_tracks, json_boolean(tracks[i][j][k]));
+        json_array_append_new(j_tracks, json_boolean(tracks[i][j][k]));
       }
 
-      json_array_append(j_beats, j_tracks);
+      json_array_append_new(j_beats, j_tracks);
     }
 
-    json_array_append(j_patterns, j_beats);
+    json_array_append_new(j_patterns, j_beats);
   }
 
   json_object_set_new(rootJ, "tracks", j_patterns);
@@ -105,7 +105,7 @@ json_t *SequencerModule::dataToJson() {
   json_t *j_programs = json_array();
 
   for (uint8_t i = 0; i < SEQ_PLAY; i++) {
-    json_array_append(j_programs, json_integer(programs[i]));
+    json_array_append_new(j_programs, json_integer(programs[i]));
   }
 
   json_object_set_new(rootJ, "programs", j_programs);
@@ -135,7 +135,16 @@ void SequencerModule::dataFromJson(json_t *rootJ) {
   json_t *j_programs = json_object_get(rootJ, "programs");
 
   for (uint8_t i = 0; i < json_array_size(j_programs) && i < SEQ_PLAY; i++) {
-    programs[i] = json_integer_value(json_array_get(j_programs, i));
+    json_int_t program = json_integer_value(json_array_get(j_programs, i));
+
+    // programs index into tracks, so never trust what is in the patch.
+    // program 0 should never be 0, 1 or more
+    json_int_t lowest = (i == 0) ? 1 : 0;
+    if (program < lowest || program > NUM_PATTERNS) {
+      program = lowest;
+    }
+
+    programs[i] = program;
   }
 
   json_t *j_patterns = json_object_get(rootJ, "tracks");

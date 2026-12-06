@@ -9,6 +9,10 @@ struct BPMDisplay : TransparentWidget {
 
   void draw (const DrawArgs &args) override {
     std::shared_ptr<Font> font = APP->window->loadFont(asset::plugin(pluginInstance, "res/component/NovaMono.ttf"));;
+    if (!font) {
+      return;
+    }
+
     char text[12];
     nvgFontSize(args.vg, 38);
     nvgFontFaceId(args.vg, font->handle);
@@ -62,6 +66,10 @@ struct TrackDisplay : TransparentWidget {
 
   void draw (const DrawArgs &args) override {
     std::shared_ptr<Font> font = APP->window->loadFont(asset::plugin(pluginInstance, "res/component/NovaMono.ttf"));
+    if (!font) {
+      return;
+    }
+
     char text[12];
     nvgFontSize(args.vg, 38);
     nvgFontFaceId(args.vg, font->handle);
@@ -93,6 +101,10 @@ struct SmallTrackDisplay : TransparentWidget {
 
   void draw (const DrawArgs &args) override {
     std::shared_ptr<Font> font = APP->window->loadFont(asset::plugin(pluginInstance, "res/component/NovaMono.ttf"));
+    if (!font) {
+      return;
+    }
+
     char text[12];
     nvgFontSize(args.vg, 19);
     nvgFontFaceId(args.vg, font->handle);

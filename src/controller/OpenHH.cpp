@@ -27,8 +27,8 @@ OpenHHModule::OpenHHModule( ) {
   envelope[1].setSustainTime(1);
   envelope[1].setSustainLevel(1);
 
-  chokeCV[0] = new SynthDevKit::CV(0.5);
-  chokeCV[1] = new SynthDevKit::CV(0.5);
+  chokeCV[0].reset(new SynthDevKit::CV(0.5));
+  chokeCV[1].reset(new SynthDevKit::CV(0.5));
 }
 
 float OpenHHModule::chokeValue(uint8_t which, uint32_t sampleRate) {

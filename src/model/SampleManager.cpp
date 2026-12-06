@@ -1,7 +1,5 @@
 #include "SampleManager.hpp"
 
-#include <cmath>
-
 namespace DrumKit {
 
   SampleManager* m_instanceSingleton = nullptr;
@@ -34,18 +32,22 @@ namespace DrumKit {
     }
 
     double adjust = ((double) ctx->sample->sampleRate / (double) sampleRate) * tune;
-    double mantissa, characteristic;
 
     ctx->currentPosition += adjust;
 
-    mantissa = modf(ctx->currentPosition, &characteristic);
-
-    if (mantissa == 0) {
-      return ctx->sample->values[(uint64_t) characteristic - 1];
+    // the position can move further than tune at low sample rates, or backwards
+    // with a negative tune, so check where we ended up before reading.  this is
+    // written so that NaN is rejected as well
+    if (!(ctx->currentPosition >= 0 && ctx->currentPosition < ctx->sample->length)) {
+      return 0.0f;
     }
 
-    float f1 = ctx->sample->values[(uint64_t) characteristic - 1];
-    float f2 = ctx->sample->values[(uint64_t) characteristic];
+    uint64_t index = (uint64_t) ctx->currentPosition;
+    double mantissa = ctx->currentPosition - index;
+
+    // there is nothing before the first value, fade in from silence
+    float f1 = (index == 0) ? 0.0f : ctx->sample->values[index - 1];
+    float f2 = ctx->sample->values[index];
 
     return f1 + ((f2 - f1) * mantissa);
   }

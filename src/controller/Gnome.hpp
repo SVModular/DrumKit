@@ -1,4 +1,5 @@
 #include <cstdint>
+#include <memory>
 
 #include "../DrumKit.hpp"
 #include "../../deps/SynthDevKit/src/CV.hpp"
@@ -19,9 +20,9 @@ struct GnomeModule : Module {
   void dataFromJson(json_t *) override;
   void doReset();
 
-  SynthDevKit::CV *reset;
-  SynthDevKit::CV *runCV;
-  SynthDevKit::CV *runParam;
+  std::unique_ptr<SynthDevKit::CV> reset;
+  std::unique_ptr<SynthDevKit::CV> runCV;
+  std::unique_ptr<SynthDevKit::CV> runParam;
 
   bool running = true;
 

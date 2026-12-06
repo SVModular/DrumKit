@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
 #include "../../deps/SynthDevKit/src/CV.hpp"
 #include "../DrumKit.hpp"
 #include "../model/SampleManager.hpp"
@@ -23,7 +24,7 @@ struct SampleController : Module {
   virtual uint8_t sampleId(uint8_t);
   virtual float getTune(uint8_t);
 
-  SynthDevKit::CV *cv[MAX_MODULES];
+  std::unique_ptr<SynthDevKit::CV> cv[MAX_MODULES];
   DrumKit::SampleManagerContext ctx[MAX_MODULES];
 
   DrumKit::Sample *samples[MAX_SAMPLES];

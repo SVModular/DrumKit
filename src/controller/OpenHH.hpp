@@ -1,3 +1,5 @@
+#include <memory>
+
 #include "SampleController.hpp"
 #include "../model/Envelope.hpp"
 
@@ -13,6 +15,6 @@ struct OpenHHModule : SampleController {
 
   Envelope envelope[2];
 
-  SynthDevKit::CV *chokeCV[2];
-  bool choking[2];
+  std::unique_ptr<SynthDevKit::CV> chokeCV[2];
+  bool choking[2] = {};
 };

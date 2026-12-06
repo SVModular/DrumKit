@@ -19,7 +19,7 @@ MarionetteModule::MarionetteModule( ) {
   configParam<SubOct>(SUBOCT_OCT_PARAM, 0, 2, 1, "Sub Octave");
   configParam(KICK_PARAM, 1, 2, 1, "Sample");
 
-  gate = new SynthDevKit::CV(0.5);
+  gate.reset(new SynthDevKit::CV(0.5));
   sampleManager = sampleManager->getInstance();
 
   ctx.sample = sampleManager->selectSample("kick01");

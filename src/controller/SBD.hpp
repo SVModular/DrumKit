@@ -1,4 +1,5 @@
 #include <cstdint>
+#include <memory>
 
 #include "../DrumKit.hpp"
 #include "../../deps/SynthDevKit/src/CV.hpp"
@@ -21,8 +22,8 @@ struct SBDModule : Module {
   LowFrequencyOscillator sublfo;
   ADSR freqADSR;
   ADSR ampADSR;
-  SynthDevKit::PinkNoise *noise;
-  SynthDevKit::CV *cv;
+  std::unique_ptr<SynthDevKit::PinkNoise> noise;
+  std::unique_ptr<SynthDevKit::CV> cv;
   uint32_t gateCount = 0;
   float playNoise = false;
 };

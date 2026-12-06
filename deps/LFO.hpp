@@ -2,6 +2,7 @@
 
 #include "SynthDevKit/src/CV.hpp"
 #include <cmath>
+#include <memory>
 
 class LowFrequencyOscillator {
 private:
@@ -14,7 +15,7 @@ private:
   bool skip;
   bool offset;
   bool invert;
-  SynthDevKit::CV *cv;
+  std::unique_ptr<SynthDevKit::CV> cv;
 
 public:
   LowFrequencyOscillator();

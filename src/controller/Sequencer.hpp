@@ -1,4 +1,5 @@
 #include <cstdint>
+#include <memory>
 
 #include "../DrumKit.hpp"
 
@@ -63,33 +64,34 @@ struct SequencerModule : Module {
   void copyPattern();
   void pastePattern();
 
-  SynthDevKit::CV *clock;
-  SynthDevKit::CV *runCV;
-  SynthDevKit::CV *runParam;
-  SynthDevKit::CV *cycleCV;
-  SynthDevKit::CV *cycleParam;
-  SynthDevKit::CV *resetCV;
+  std::unique_ptr<SynthDevKit::CV> clock;
+  std::unique_ptr<SynthDevKit::CV> runCV;
+  std::unique_ptr<SynthDevKit::CV> runParam;
+  std::unique_ptr<SynthDevKit::CV> cycleCV;
+  std::unique_ptr<SynthDevKit::CV> cycleParam;
+  std::unique_ptr<SynthDevKit::CV> resetCV;
 
-  int8_t currentCount;
-  int8_t currentPlay;
-  int16_t currentGate;
-  uint64_t currentPulse;
-  int8_t currentPosition;
+  int8_t currentCount = -1;
+  // the constructor saves to this pattern, so it must start out valid
+  int8_t currentPlay = 1;
+  int16_t currentGate = -1;
+  uint64_t currentPulse = 0;
+  int8_t currentPosition = 0;
   bool running = true;
   bool cycling = true;
 
   int8_t programs[SEQ_PLAY];
 
-  SynthDevKit::CV *patternUp[SEQ_PLAY];
-  SynthDevKit::CV *patternDown[SEQ_PLAY];
-  SynthDevKit::CV *mainUp;
-  SynthDevKit::CV *mainDown;
-  SynthDevKit::CV *copy;
-  SynthDevKit::CV *paste;
+  std::unique_ptr<SynthDevKit::CV> patternUp[SEQ_PLAY];
+  std::unique_ptr<SynthDevKit::CV> patternDown[SEQ_PLAY];
+  std::unique_ptr<SynthDevKit::CV> mainUp;
+  std::unique_ptr<SynthDevKit::CV> mainDown;
+  std::unique_ptr<SynthDevKit::CV> copy;
+  std::unique_ptr<SynthDevKit::CV> paste;
 
   // play * beats * tracks
   bool tracks[NUM_PATTERNS + 1][ SEQ_BEATS ][ SEQ_TRACKS ];
 
   // copied pattern
-  bool copied[SEQ_BEATS][SEQ_TRACKS];
+  bool copied[SEQ_BEATS][SEQ_TRACKS] = {};
 };

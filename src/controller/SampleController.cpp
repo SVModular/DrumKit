@@ -2,7 +2,7 @@
 
 SampleController::SampleController( ) {
   for (uint8_t i = 0; i < MAX_MODULES; i++) {
-    cv[i] = new SynthDevKit::CV(0.5f);
+    cv[i].reset(new SynthDevKit::CV(0.5f));
   }
 
   numSamples = 0;

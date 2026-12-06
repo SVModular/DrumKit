@@ -1,4 +1,5 @@
 #include <cstdint>
+#include <memory>
 
 #include "../DrumKit.hpp"
 #include "../../deps/SynthDevKit/src/CV.hpp"
@@ -52,7 +53,7 @@ struct MarionetteModule : Module {
   float paramValue (uint16_t, uint16_t, float, float);
   float subOctValue(float, float, float);
 
-  SynthDevKit::CV *gate;
+  std::unique_ptr<SynthDevKit::CV> gate;
   Envelope freqAdsr;
   Envelope ampAdsr;
 

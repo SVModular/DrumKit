@@ -9,9 +9,9 @@ GnomeModule::GnomeModule () {
   configParam<Blank>(RUN, 0.0f, 1.0f, 0.0f, "Run");
   configParam<Swing>(SWING, 0.0f, 1.0f, 0.0f, "Swing Note");
 
-  reset = new SynthDevKit::CV(0.5f);
-  runCV = new SynthDevKit::CV(0.5f);
-  runParam = new SynthDevKit::CV(0.5f);
+  reset.reset(new SynthDevKit::CV(0.5f));
+  runCV.reset(new SynthDevKit::CV(0.5f));
+  runParam.reset(new SynthDevKit::CV(0.5f));
 
   doReset();
 }
